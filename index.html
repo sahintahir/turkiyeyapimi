@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkiye Stratejik Simülasyon</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        color: #fff;
+    }
+    .container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 30px;
+        background: rgba(0,0,0,0.6);
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        text-align: center;
+    }
+    input, select, button {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+    }
+    button {
+        background: #1abc9c;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #16a085;
+    }
+    .log {
+        margin-top: 20px;
+        text-align: left;
+        max-height: 300px;
+        overflow-y: auto;
+        background: rgba(255,255,255,0.05);
+        padding: 15px;
+        border-radius: 15px;
+    }
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Türkiye Stratejik Simülasyon 🌐</h1>
+    <p>Kendi stratejini oluştur ve gizli görevleri keşfet!</p>
+
+    <input type="text" id="user" placeholder="Kullanıcı adını yaz">
+    <select id="action">
+        <option value="attack">Saldır</option>
+        <option value="defend">Savun</option>
+        <option value="trade">Ticaret Yap</option>
+        <option value="spy">Casus Gönder</option>
+        <option value="research">Araştırma Yap</option>
+    </select>
+    <button onclick="takeAction()">Görev Yap</button>
+
+    <div class="log" id="log"></div>
+</div>
+
+<script>
+const logDiv = document.getElementById('log');
+
+function takeAction() {
+    const user = document.getElementById('user').value || "Anonim";
+    const action = document.getElementById('action').value;
+    const targetList = ["AI Ulusu", "Komşu Devlet", "Gizli Bölge", "Dünya Kaynağı"];
+    const target = targetList[Math.floor(Math.random()*targetList.length)];
+    
+    // Rastgele başarı ve ödül
+    const success = Math.random() < 0.6; // %60 başarı
+    const reward = Math.floor(Math.random()*500) + 50;
+
+    let message = `${user} ${action} yaptı. Hedef: ${target}. `;
+    message += success ? `Başarılı! Ödül: ${reward} kaynak.` : `Başarısız! Kaynak kaybı: ${reward}.`;
+
+    // Gizli görev açma
+    if(Math.random() < 0.1) { 
+        message += " 🌟 Gizli görev açıldı!";
+    }
+
+    const p = document.createElement('p');
+    p.textContent = message;
+    logDiv.prepend(p);
+}
+</script>
+</body>
+</html>
